@@ -48,7 +48,16 @@
     'https://ooo.clickwar.app/return.json',
     'https://cfgreturn.pages.dev/return.json'
   ];
+  const CACHE_KEY = '__dg_cfg_v1';
+  const CACHE_TTL = 300000;
   let cachedConfig = null;
+  try {
+    const raw = sessionStorage.getItem(CACHE_KEY);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      if (obj && obj.cfg && Date.now() - obj.ts < CACHE_TTL) cachedConfig = obj.cfg;
+    }
+  } catch (_) {}
   let loadPromise = null;
   let intlExpanded = false;
   const isHant = document.documentElement.lang === 'zh-Hant';
@@ -99,7 +108,11 @@
     loadPromise = fetchWithTimeout(ENDPOINTS[0], 3500)
       .then(parseCfg)
       .catch(() => Promise.any(ENDPOINTS.slice(1).map(u => fetchWithTimeout(u, 5000).then(parseCfg))))
-      .then(cfg => { cachedConfig = cfg; return cfg; })
+      .then(cfg => {
+        cachedConfig = cfg;
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), cfg })); } catch (_) {}
+        return cfg;
+      })
       .catch(err => { loadPromise = null; throw err; });
     return loadPromise;
   }
