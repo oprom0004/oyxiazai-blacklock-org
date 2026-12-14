@@ -1,0 +1,41 @@
+name: Scheduled Publish (Tue & Fri) - oyxiazai.blacklock.org
+
+on:
+  schedule:
+    # 08:15 Asia/Shanghai (00:15 UTC) every Tuesday and Friday
+    - cron: "15 0 * * 2,5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Publish due Tue/Fri tutorials
+        run: node scripts/publish-scheduled.mjs
+      - name: Low-stock runway alert (< 14 days or < 4 articles)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LOW=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(".runway-status.json","utf8")).lowStock)')
+          REM=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(".runway-status.json","utf8")).remaining)')
+          DAYS=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(".runway-status.json","utf8")).daysLeft)')
+          if [ "$LOW" = "true" ]; then
+            gh issue create --title "[内容存量预警] oyxiazai.blacklock.org 剩余定时教程不足 14 天 (${REM} 篇)" --body "oyxiazai.blacklock.org 当前仅剩 ${REM} 篇待发教程（剩余 ${DAYS} 天），请及时从 jb51.net 补充新一轮排期素材。" || true
+          fi
+          rm -f .runway-status.json
+      - name: Build and commit
+        run: |
+          npm run build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/pages src/data/published-guides.json
+          git diff --staged --quiet || (git commit -m "chore(oyxiazai.blacklock.org): publish scheduled Tue/Fri tutorial" && git push origin main)

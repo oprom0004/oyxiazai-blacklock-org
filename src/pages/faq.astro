@@ -1,0 +1,110 @@
+---
+import Layout from '../layouts/Layout.astro';
+import publishedGuides from '../data/published-guides.json';
+---
+<Layout
+  title="欧易 OKX 使用教程与指南汇总 - 下载、网址访问、扫码与白屏处理"
+  description="汇总欧易 OKX 下载安装教程、15 大手机品牌安装步骤、20 篇新手与多端使用指南，以及白屏、扫码与验证码排查。"
+  canonicalPath="/faq/"
+>
+  <div class="crumb"><a href="/">首页</a> / <span>使用教程与指南</span></div>
+  <section class="card">
+    <h1 style="margin:0 0 10px;font-size:clamp(22px,3vw,28px);">欧易 OKX 下载、访问与多端使用教程指南</h1>
+    <p style="color:var(--muted);margin:0;">汇总全站下载、注册、电脑版、网页版及 15 个手机品牌安装教程入口，底部附白屏与验证码排查。</p>
+  </section>
+
+  {publishedGuides.length > 0 && (
+    <section class="card sec-box">
+      <h2>近期更新欧易使用教程（共 {publishedGuides.length} 篇）</h2>
+      <div class="grid2">
+        {publishedGuides.slice().reverse().map((g: any) => (
+          <a class="tcard" href={'/' + g.slug + '/'}><strong>{g.title}</strong><span>更新于 {g.publishDate}</span></a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="card sec-box">
+    <h2>欧易下载、注册、登录与多端使用教程（20 篇）</h2>
+    <div class="grid2">
+      <a class="tcard" href="/ouyi-shishenme/"><strong>欧易是什么？OKX 平台与多端客户端简单说明</strong><span>欧易是什么？和 OKX、欧意是同一个平台吗？</span></a>
+      <a class="tcard" href="/okx-zenmeyang/"><strong>欧易 OKX 怎么样？界面、多端同步与日常使用体验</strong><span>欧易 OKX 用起来怎么样？适合长期用吗？</span></a>
+      <a class="tcard" href="/ouyi-haobuhao/"><strong>欧易好不好用？新手与老手常用功能对比</strong><span>欧易对新手来说好不好用？上手难不难？</span></a>
+      <a class="tcard" href="/ouyi-xingbuxing/"><strong>国内手机和电脑用欧易行不行？访问与注册说明</strong><span>国内手机和电脑访问、安装、注册欧易行不行？</span></a>
+      <a class="tcard" href="/ruhe-xiazai-ouyi/"><strong>如何下载欧易 OKX？手机端与电脑端最省事步骤</strong><span>如何最快把欧易客户端下载并装好？</span></a>
+      <a class="tcard" href="/zenme-zhuce-ouyi/"><strong>怎么注册欧易账号？邮箱与 +86 手机号开户顺序</strong><span>怎么注册欧易账号最顺利、不容易卡在验证码？</span></a>
+      <a class="tcard" href="/zenme-denglu-ouyi/"><strong>怎么登录欧易？电脑扫码与手机免密登录步骤</strong><span>怎么登录欧易最省事？电脑版每次都要输密码吗？</span></a>
+      <a class="tcard" href="/okx-wangzhi-shishenme/"><strong>欧易最新网址是什么？电脑与手机浏览器怎么访问</strong><span>欧易最新网址是什么？为什么以前存的链接打不开了？</span></a>
+      <a class="tcard" href="/okx-rukou-zenmezhao/"><strong>欧易入口通道怎么找？旧书签打不开时的切换方法</strong><span>欧易入口通道怎么找最稳，不容易踩坑？</span></a>
+      <a class="tcard" href="/okx-zhuomianban/"><strong>OKX 桌面版怎么下载？Windows 与 Mac 安装步骤</strong><span>OKX 桌面版怎么下载和安装？和网页版有什么区别？</span></a>
+      <a class="tcard" href="/windows-xiazai/"><strong>欧易 Windows 电脑版 .exe 下载地址与安装方法</strong><span>Windows 电脑怎么下载安装欧易 .exe 客户端？</span></a>
+      <a class="tcard" href="/mac-xiazai/"><strong>欧易 Mac 桌面版 .dmg 怎么选？Apple 芯片与 Intel 区分</strong><span>Mac 电脑下载欧易 .dmg 时，Apple 芯片和 Intel 两个版本怎么选？</span></a>
+      <a class="tcard" href="/anzhuo-apk-zenmezhuang/"><strong>欧易安卓 APK 安装包怎么装？下载完找不到文件怎么办</strong><span>安卓 APK 下好后找不到文件，或者点不开怎么解决？</span></a>
+      <a class="tcard" href="/pingguo-zenme-xiazai/"><strong>苹果手机怎么下载欧易？App Store 换区与切回步骤</strong><span>苹果 iPhone 搜不到欧易，怎么在 App Store 安全下载？</span></a>
+      <a class="tcard" href="/wangye-zenme-fangwen/"><strong>不装软件怎么访问欧易？PC 与手机网页版通道说明</strong><span>不想在电脑或手机里装软件，怎么直接访问欧易？</span></a>
+      <a class="tcard" href="/huawei-xingbuxing/"><strong>华为鸿蒙手机装欧易行不行？HarmonyOS 安装与更新说明</strong><span>华为鸿蒙（HarmonyOS）手机安装和使用欧易行不行？</span></a>
+      <a class="tcard" href="/xiaomi-zenme-gengxin/"><strong>小米与红米手机怎么更新欧易新版 APK？会丢数据吗</strong><span>小米/红米手机怎么更新新版欧易，覆盖安装会丢账号和资产吗？</span></a>
+      <a class="tcard" href="/xinshou-zenme-kaishi/"><strong>欧易新手怎么开始？从装软件到绑定 2FA 的完整顺序</strong><span>第一次接触欧易，应该按什么顺序操作最稳？</span></a>
+      <a class="tcard" href="/ouyi-lianjie-rukou/"><strong>欧易官方链接与备用通道怎么区分？浏览器收藏技巧</strong><span>欧易链接那么多，怎么分辨并收藏才不容易失效？</span></a>
+      <a class="tcard" href="/okx-duo-duan-tongbu/"><strong>欧易手机、电脑和网页版能同时登录吗？数据同步说明</strong><span>同一个欧易账号在手机、电脑和网页版能同时在线吗？</span></a>
+    </div>
+  </section>
+
+  <section class="card sec-box">
+    <h2>华为、小米、OPPO、vivo、三星等手机安装欧易教程（15 品牌）</h2>
+    <div class="pill-grid">
+      <a class="pill" href="/huawei/">华为 (鸿蒙 HarmonyOS)</a>
+      <a class="pill" href="/rongyao/">荣耀 (MagicOS)</a>
+      <a class="pill" href="/xiaomi/">小米 (澎湃 OS / HyperOS)</a>
+      <a class="pill" href="/hongmi/">红米 Redmi (澎湃 OS / MIUI)</a>
+      <a class="pill" href="/oppo/">OPPO (ColorOS)</a>
+      <a class="pill" href="/yijia/">一加 OnePlus (ColorOS)</a>
+      <a class="pill" href="/zhenwo/">真我 realme (realme UI)</a>
+      <a class="pill" href="/vivo/">vivo (OriginOS)</a>
+      <a class="pill" href="/iqoo/">iQOO (OriginOS)</a>
+      <a class="pill" href="/sanxing/">三星 Samsung (One UI)</a>
+      <a class="pill" href="/meizu/">魅族 Meizu (Flyme)</a>
+      <a class="pill" href="/nubiya/">努比亚 / 红魔 (MyOS / RedMagic OS)</a>
+      <a class="pill" href="/zhongxing/">中兴 ZTE (MyOS)</a>
+      <a class="pill" href="/motuoluola/">摩托罗拉 / 联想 (MYUI)</a>
+      <a class="pill" href="/ipad/">iPad 苹果平板 (iPadOS)</a>
+    </div>
+  </section>
+
+  <section class="card sec-box">
+    <h2>欧易各端下载与访问入口频道</h2>
+    <div class="pill-grid">
+      <a class="pill" href="/xiazai/">欧易下载网址是什么</a>
+      <a class="pill" href="/anzhuo/">欧易安卓版下载</a>
+      <a class="pill" href="/pingguo/">欧易苹果版下载</a>
+      <a class="pill" href="/diannao/">欧易电脑版（PC 端桌面版）Windows / Mac 下载地址与访问入口</a>
+      <a class="pill" href="/wangye/">欧易网页版网址是什么</a>
+      <a class="pill" href="/app/">欧易 App 下载入口</a>
+      <a class="pill" href="/guanfang/">欧易官方入口网址与 OKX 客户端下载通道核对</a>
+      <a class="pill" href="/ouyi-jiaoyisuo/">欧易交易所（OKX）网址入口、客户端下载与基础介绍</a>
+      <a class="pill" href="/wangzhi/">欧易最新网址是什么</a>
+      <a class="pill" href="/lianjie/">欧易最新链接与 OKX 网页版/安装包备用入口</a>
+      <a class="pill" href="/rukou/">欧易访问入口</a>
+      <a class="pill" href="/tongdao/">欧易最新访问通道</a>
+      <a class="pill" href="/zhuce/">欧易怎么注册开户</a>
+      <a class="pill" href="/denglu/">欧易怎么登录</a>
+      <a class="pill" href="/anzhuang/">欧易怎么安装</a>
+      <a class="pill" href="/anzhuangbao/">欧易安装包下载</a>
+      <a class="pill" href="/xinshou/">欧易新手入门</a>
+      <a class="pill" href="/jiaoyi/">欧易交易入口网址与 OKX 怎么交易新手操作教程</a>
+    </div>
+  </section>
+
+  <section class="card sec-box">
+    <h2>欧易白屏、二维码过期与验证码常见排查</h2>
+    <div class="faq-list">
+      <div class="faq-item"><p class="faq-q">Q1：以前收藏的欧易网址打不开了怎么办？</p><p class="faq-a">访问域名定期轮换，回到 <a href="/wangye/">网页版入口页</a> 重新获取最新线路，或切手机 4G/5G 流量与浏览器无痕窗口加载。</p></div>
+      <div class="faq-item"><p class="faq-q">Q2：电脑版打开白屏或行情加载慢怎么处理？</p><p class="faq-a">点右上角“设置 → 网络检测”切换低延迟线路，清理本地缓存并开启系统时间自动同步，详见 <a href="/diannao/">电脑版页</a>。</p></div>
+      <div class="faq-item"><p class="faq-q">Q3：手机扫码登录提示二维码已失效？</p><p class="faq-a">登录二维码有效期约 2 分钟，点击二维码区域刷新一次重扫即可；如仍失败，核对手机与电脑时间是否自动同步。</p></div>
+      <div class="faq-item"><p class="faq-q">Q4：注册或登录时手机短信验证码收不到？</p><p class="faq-a">先翻短信拦截箱，不要连续猛点重发触发冷却；注册阶段优先用邮箱接收验证码，进主页后再绑手机号。</p></div>
+      <div class="faq-item"><p class="faq-q">Q5：下载完安卓 APK 只有几 MB 或末尾多了 .1 后缀？</p><p class="faq-a">完整 APK 在百兆以上，几 MB 说明没下完整，换 Chrome/Edge/夸克重下；末尾多了 .1 在文件管理重命名改回 .apk 即可。</p></div>
+      <div class="faq-item"><p class="faq-q">Q6：覆盖安装新版 APK 会丢失登录和资产吗？</p><p class="faq-a">不会，直接覆盖安装即可保留登录态与自选，资产与订单全在服务端。</p></div>
+      <div class="faq-item"><p class="faq-q">Q7：同一个 OKX 账号能在手机、电脑和网页同时登录吗？</p><p class="faq-a">可以，三端实时同步资产余额、自选列表和当前委托。</p></div>
+    </div>
+  </section>
+</Layout>
