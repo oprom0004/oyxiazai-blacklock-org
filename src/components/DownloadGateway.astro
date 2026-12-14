@@ -39,6 +39,19 @@
   @keyframes dgSlideUp{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
   @keyframes dgSpin{to{transform:rotate(360deg)}}
   @media(max-width:640px){.dg-dialog[open]{align-items:flex-end;padding:0}.dg-modal{width:100%;max-width:100%;max-height:85vh;border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}}
+
+  .dg-layout{display:flex;flex-direction:column;gap:14px}
+  .dg-qr-panel{display:none}
+  @media(min-width:768px){
+    .dg-modal{max-width:680px}
+    .dg-layout{flex-direction:row;align-items:flex-start;gap:18px}
+    .dg-links-col{flex:1;min-width:0}
+    .dg-qr-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;width:210px;flex-shrink:0;padding:14px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);text-align:center}
+    .dg-qr-title{font-size:13.5px;font-weight:700;color:#ffd166;margin:0 0 10px}
+    .dg-qr-box{width:156px;height:156px;background:#fff;padding:8px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+    .dg-qr-box svg{width:100%;height:100%;display:block}
+    .dg-qr-tip{font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.72);margin:10px 0 0}
+  }
 </style>
 
 <script is:inline>
@@ -151,6 +164,33 @@
     return '<button type="button" class="'+cls+'" data-dg-url="'+escUrl+'" data-dg-mode="'+mode+'"><span class="dg-icon">'+icon+'</span><span class="dg-main">'+main+'</span>'+tag+'<span class="dg-sub">'+sub+'</span></button>';
   }
 
+
+  let qrReadyPromise = null;
+  function loadQrLib(){
+    if(typeof window.qrcode === 'function') return Promise.resolve(window.qrcode);
+    if(qrReadyPromise) return qrReadyPromise;
+    qrReadyPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = '/qr.js';
+      s.async = true;
+      s.onload = () => (typeof window.qrcode === 'function' ? resolve(window.qrcode) : reject(new Error('qr missing')));
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+    return qrReadyPromise;
+  }
+  function drawQrInto(boxId, text){
+    if(window.innerWidth < 768) return;
+    loadQrLib().then(qrFn => {
+      const box = document.getElementById(boxId);
+      if(!box || !text) return;
+      const g = qrFn(0, 'M');
+      g.addData(text);
+      g.make();
+      box.innerHTML = g.createSvgTag({ scalable: true, margin: 1 });
+    }).catch(() => {});
+  }
+
   function renderModal(cfg){
     const el = document.getElementById('dg-content');
     if(!el) return;
@@ -161,6 +201,7 @@
     const iosPath = document.documentElement.getAttribute('data-ios-path') || '/ios/';
 
     el.innerHTML =
+      '<div class="dg-layout"><div class="dg-links-col">' +
       '<div class="dg-group dg-group-cn">' +
         '<h4 class="dg-gtitle" style="color:#f59e0b">'+T.recTag+'<span class="dg-gdesc">'+T.recDesc+'</span></h4>' +
         '<div class="dg-gbtns">' +
@@ -180,7 +221,14 @@
           btnRow(ICON_APPLE, T.iosMain, T.iosSub, false, iosPath, 'ios') +
         '</div>' +
       '</div>' +
-      '<div class="dg-fnote">'+T.footer+'</div>';
+      '<div class="dg-fnote">'+T.footer+'</div>' +
+      '</div>' +
+      '<div class="dg-qr-panel">' +
+        '<div class="dg-qr-title">手机扫码下载安卓 APK</div>' +
+        '<div class="dg-qr-box" id="dg-qr-box"><span style="color:#64748b;font-size:12px;">生成中…</span></div>' +
+        '<p class="dg-qr-tip">请用手机浏览器 / 相机扫码下载<br>微信扫码请点右上角用浏览器打开</p>' +
+      '</div></div>';
+    drawQrInto('dg-qr-box', apkCn);
 
     el.querySelectorAll('[data-dg-url]').forEach(btn => {
       btn.addEventListener('click', () => {
