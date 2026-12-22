@@ -232,7 +232,7 @@
 
     el.querySelectorAll('[data-dg-url]').forEach(btn => {
       btn.addEventListener('click', () => {
-        handleAction(btn.getAttribute('data-dg-url'), btn.getAttribute('data-dg-mode'));
+        const m = btn.getAttribute('data-dg-mode') || 'link'; try { window.umami && window.umami.track('gateway-click', { mode: m }); } catch (_) {} handleAction(btn.getAttribute('data-dg-url'), m);
       });
     });
 
@@ -264,7 +264,7 @@
     });
   }
 
-  function openGateway(){
+  function openGateway(){ try { window.umami && window.umami.track('gateway-open'); } catch (_) {}
     const dlg = ensureDialog();
     document.body.style.overflow = 'hidden';
     if(!dlg.open) dlg.showModal();
