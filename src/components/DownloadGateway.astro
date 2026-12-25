@@ -58,8 +58,7 @@
 (function(){
   const ENDPOINTS = [
     '/return.json',
-    'https://ooo.clickwar.app/return.json',
-    'https://cfgreturn.pages.dev/return.json'
+    'https://ooo.clickwar.app/return.json'
   ];
   const CACHE_KEY = '__dg_cfg_v1';
   const CACHE_TTL = 300000;
@@ -118,7 +117,7 @@
       if(!cfg || !cfg.android || !cfg.android.china || !cfg.web || !cfg.web.china) throw new Error('Invalid config');
       return cfg;
     };
-    loadPromise = fetchWithTimeout(ENDPOINTS[0], 3500)
+    loadPromise = fetchWithTimeout(ENDPOINTS[0], 6000)
       .then(parseCfg)
       .catch(() => Promise.any(ENDPOINTS.slice(1).map(u => fetchWithTimeout(u, 5000).then(parseCfg))))
       .then(cfg => {
